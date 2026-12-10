@@ -15,6 +15,8 @@
         <StackPanel Grid.Column="0">
             <TextBlock Text="{Binding FloorName}" Margin="3"/>
             <TextBlock Text="{Binding Door, StringFormat=Door: {0}}" Margin="3"/>
+            <TextBlock Text="{Binding PassengerCount, StringFormat=Passengers: {0}}" Margin="3"/>
+            <TextBlock Text="{Binding TotalWeight, StringFormat=Weight: {0}}" Margin="3"/>
 
             <TextBlock Text="{Binding Message}" Margin="3"/>
         </StackPanel>

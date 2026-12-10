@@ -12,6 +12,7 @@ namespace ElevatorPanel.ViewModels
         private int _currentFloor;
         private string _message;
         private DoorState _door;
+        private int _passengerCount;
 
         public int CurrentFloor
         {
@@ -56,6 +57,21 @@ namespace ElevatorPanel.ViewModels
             }
         }
 
+        public int PassengerCount
+        {
+            get { return _passengerCount; }
+            set { _passengerCount = value; OnPropertyChanged(nameof(PassengerCount)); OnPropertyChanged(nameof(TotalWeight)); OnPropertyChanged(nameof(IsOverLoaded)); }
+        }
+
+        public int TotalWeight
+        {
+            get { return _passengerCount * 75; }
+        }
+        public bool IsOverLoaded
+        {
+            get { return TotalWeight > 400; }
+        }
+
         public RelayCommand UpCommand { get; }
         public RelayCommand DownCommand { get; }
         public RelayCommand OpenDoorCommand { get; }
@@ -66,6 +82,7 @@ namespace ElevatorPanel.ViewModels
             _currentFloor = 0;
             _message = string.Empty;
             _door = DoorState.Closed;
+            _passengerCount = 0;
             UpCommand = new RelayCommand(MoveUp);
             DownCommand = new RelayCommand(MoveDown);
             OpenDoorCommand = new RelayCommand(OpenDoor);
@@ -120,6 +137,40 @@ namespace ElevatorPanel.ViewModels
                 return false;
             }
             return true;
+        }
+
+        public void PassengerIn()
+        {
+            if (Door == DoorState.Closed)
+            {
+                Message = "Open the door first!";
+            }
+            else if (IsOverLoaded)
+            {
+                Message = "The elevator is overloaded!";
+            }
+            else
+            {
+                PassengerCount++;
+                Message = string.Empty;
+            }
+        }
+
+        public void PassengerOut()
+        {
+            if (Door == DoorState.Closed)
+            {
+                Message = "Open the door first!";
+            }
+            else if (PassengerCount <= 0)
+            {
+                Message = "The elevator is empty!";
+            }
+            else if (PassengerCount > 1)
+            {
+                PassengerCount--;
+                Message = string.Empty;
+            }
         }
     }
 }
